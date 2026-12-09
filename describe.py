@@ -16,21 +16,35 @@ def count(values):
 
 def mean(values):
     """Calcule la moyenne."""
+    n = count(values)
+    if n == 0:
+        return 0
     total = 0
     for x in values:
         total += x
     return total / count(values)
 
 
-def std(values):
-    """Calcule l'écart type."""
+def variance(values):
+    """Calcule la variance."""
+    n = count(values)
+    if n == 0:
+        return 0.0
     total = 0
+    m = mean(values)
     for x in values:
-        total += (x - mean(values)) ** 2
-    return (total / count(values)) ** 0.5
+        total += (x - m) ** 2
+    return total / count(values)
+
+
+def std(values):
+    """Calcule l'écart type à partir de la variance."""
+    return variance(values) ** 0.5
 
 
 def my_min(values):
+    if len(values) < 1:
+        return 0
     smallest = values[0]
     for x in values:
         if x < smallest:
@@ -39,6 +53,8 @@ def my_min(values):
 
 
 def my_max(values):
+    if len(values) < 1:
+        return 0
     highest = values[0]
     for x in values:
         if x > highest:
@@ -47,6 +63,8 @@ def my_max(values):
 
 
 def quantile(values, count_val, q):
+    if count_val < 1:
+        return 0
     idx = q * (count_val - 1)
     lower = int(idx)               # partie entière (index inférieur)
     upper = min(lower + 1, count_val - 1)  # index suivant, sans dépasser la fin
@@ -55,8 +73,14 @@ def quantile(values, count_val, q):
     return values[lower] + (values[upper] - values[lower]) * frac
 
 
+def iqr(values):
+    """Calcule l'écart interquartile (Q3 - Q1)."""
+    n = count(values)
+    return quantile(values, n, 0.75) - quantile(values, n, 0.25)
+
+
 def print_table(stats, col_width=20, label_width=8, cols_per_block=3):
-    stat_names = ["Count", "Mean", "Std", "Min", "25%", "50%", "75%", "Max"]
+    stat_names = ["Count", "Mean", "Variance", "Std", "Min", "25%", "50%", "75%", "Iqr", "Max"]
     columns = list(stats.keys())
 
     for i in range(0, len(columns), cols_per_block):
@@ -94,11 +118,13 @@ def describe(df):
         stats[col] = {
             "Count": count_val,
             "Mean": mean(values),
+            "Variance": variance(values),
             "Std": std(values),
             "Min": my_min(values),
             "25%": quantile(values, count_val, 0.25),
             "50%": quantile(values, count_val, 0.5),
             "75%": quantile(values, count_val, 0.75),
+            "Iqr": iqr(values),
             "Max": my_max(values),
         }
 

@@ -8,7 +8,6 @@ import pandas as pd
 from logreg_train import sigmoid
 
 HOUSES = "Hogwarts House"
-OUTPUT_FILE = "houses.csv"
 
 
 def load_model(path):
@@ -84,8 +83,8 @@ def prepare_data(df, features, means, stds):
 
 
 def main():
-    if len(sys.argv) != 3:
-        print("Usage: python3 logreg_predict.py <dataset_test.csv> <weights.json>")
+    if len(sys.argv) != 3 and len(sys.argv) != 4:
+        print("Usage: python3 logreg_predict.py <dataset_test.csv> <weights.json> optional:<bonus>")
         sys.exit(1)
 
     features, means, stds, houses, thetas = load_model(sys.argv[2])
@@ -106,6 +105,8 @@ def main():
 
     index = df["Index"] if "Index" in df.columns else range(len(df))
     result = pd.DataFrame({"Index": index, HOUSES: predictions})
+
+    OUTPUT_FILE = "houses.csv" if len(sys.argv) == 3 else "houses_bonus.csv"
     result.to_csv(OUTPUT_FILE, index=False)
     print(f"Prédictions écrites dans {OUTPUT_FILE}, ({len(result)} élèves)")
 

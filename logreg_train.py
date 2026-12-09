@@ -46,7 +46,7 @@ def gradient(X, h, y):
 
 
 def train_one(X, y):
-    """Descente de gradient pour UN classifieur binaire. Renvoie theta."""
+    """Descente de gradient par lot (Batch GD) pour UN classifieur binaire. Renvoie theta."""
     theta = np.zeros(X.shape[1])
     for i in range(ITERATIONS):
         h = sigmoid(X @ theta)              # probabilités prédites pour chaque élève

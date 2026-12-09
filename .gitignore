@@ -8,7 +8,9 @@ __pycache__/
 
 # Fichiers générés par les scripts
 weights.json
+weights_bonus.json
 houses.csv
+houses_bonus.csv
 *.png
 
 # Fichiers système / éditeurs
